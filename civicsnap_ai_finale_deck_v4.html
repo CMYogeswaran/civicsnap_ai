@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivicSnap AI · Grand Finale Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFC;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--blue:#1A73E8;--emerald:#10B981;--indigo:#6366F1;--amber:#F59E0B;--coral:#F43F5E;--sky:#DBEAFE;--mint:#D1FAE5;--lav:#EDE9FE;--peach:#FEF3C7;--rose:#FFE4E6;--ease:cubic-bezier(0.16,1,0.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B1220;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:var(--bg);overflow:hidden;border-radius:6px}
+.bg{position:absolute;inset:0;background-image:radial-gradient(#CBD5E1 1px,transparent 1px);background-size:32px 32px;opacity:.55}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7;animation:drift 18s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:var(--sky);left:-100px;top:-120px}
+.o2{width:380px;height:380px;background:var(--mint);right:-90px;top:120px;animation-delay:-6s}
+.o3{width:340px;height:340px;background:var(--lav);left:380px;bottom:-160px;animation-delay:-11s}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(40px,30px)}}
+.slide{position:absolute;inset:0;padding:48px 64px;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.slide.active{opacity:1;pointer-events:auto}
+.kicker{font:700 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1,h2,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:34px;margin-bottom:18px}
+h4{font-size:16px;margin-bottom:4px}
+p{font-size:15px;line-height:1.5;color:var(--muted)}
+.sub{font-size:13px;line-height:1.45;color:var(--muted)}
+.mono{font-family:"JetBrains Mono",monospace}
+.rise{opacity:0;transform:translateY(18px)}
+.slide.active .rise{animation:rise .8s var(--ease) forwards;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.glass{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -14px rgba(15,23,42,.2);padding:14px 16px;position:relative}
+.pill{display:inline-block;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 13px Inter,sans-serif;margin:0 4px}
+.grid{display:grid;gap:12px}
+.vis{display:block;overflow:visible}
+.logo{width:130px;height:130px;margin:0 auto 18px;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 18px rgba(26,115,232,.35))}}
+.orbit{animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob .7s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px)}}
+.float{animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+.beacon{animation:beacon 1.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes beacon{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.beam{animation:beam 2.2s ease-in-out infinite alternate}
+@keyframes beam{from{transform:translateY(0)}to{transform:translateY(110px)}}
+.flow{stroke-dasharray:8 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.trk{stroke-dasharray:996;animation:trk 4s linear infinite}
+@keyframes trk{from{stroke-dashoffset:996}to{stroke-dashoffset:0}}
+.grow{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+.growy{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0)}
+.slide.active .grow{animation:grow 1.3s var(--ease) forwards;animation-delay:var(--d,0ms)}
+.slide.active .growy{animation:growy 1.2s var(--ease) forwards;animation-delay:var(--d,0ms)}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes growy{to{transform:scaleY(1)}}
+.ringp{transform-box:fill-box;transform-origin:center;animation:ringp 3s ease-out infinite}
+@keyframes ringp{from{transform:scale(.6);opacity:.8}to{transform:scale(2.4);opacity:0}}
+.node{position:relative}
+.flow8 .node:nth-child(5){order:8}.flow8 .node:nth-child(6){order:7}.flow8 .node:nth-child(7){order:6}.flow8 .node:nth-child(8){order:5}
+.slide.active .node::after{content:"";position:absolute;inset:-3px;border-radius:19px;border:2px solid var(--blue);opacity:0;pointer-events:none;animation:lit 8s linear infinite;animation-delay:calc(var(--i,0) * 1s)}
+@keyframes lit{0%{opacity:0}2%,9%{opacity:1}12%,100%{opacity:0}}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scene svg{width:100%;display:block}
+.scene h4{margin-top:6px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+th{font:700 12px "JetBrains Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.sec{font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+/* 10 features on 2 slides, 5 per slide: 3 cards on top, 2 below */
+.feat{grid-template-columns:repeat(6,1fr);grid-auto-rows:226px}
+.feat .card{display:flex;flex-direction:column;gap:6px;padding:12px 14px}
+.feat .card:nth-child(-n+3){grid-column:span 2}
+.feat .card:nth-child(n+4){grid-column:span 3}
+.feat .card .box{flex:1;min-height:0}
+.feat .card .box svg{width:100%;height:100%;display:block}
+.role{animation:hl 6s ease-in-out infinite}
+.role:nth-child(2){animation-delay:2s}.role:nth-child(3){animation-delay:4s}
+@keyframes hl{0%,30%{opacity:1}36%,100%{opacity:.35}}
+.close{font:800 27px/1.3 "Plus Jakarta Sans",sans-serif;max-width:1000px;margin-bottom:30px}
+.metrics{grid-template-columns:repeat(4,1fr)}
+.metric .v{font:700 24px "JetBrains Mono",monospace;color:var(--blue);margin-bottom:4px}
+.metric .l{font-size:14px;color:var(--muted);line-height:1.4}
+.cta{display:inline-block;margin-top:30px;padding:14px 24px;border-radius:999px;background:var(--ink);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif}
+.split{grid-template-columns:1fr;gap:12px}
+.split .glass{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lab{font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;margin-bottom:4px}
+.road{grid-template-columns:repeat(3,1fr)}
+.road .glass{min-height:250px}
+.badge{display:inline-block;font:700 11px "JetBrains Mono",monospace;padding:4px 8px;border-radius:6px;letter-spacing:.06em;margin-bottom:6px}
+.progress{position:absolute;left:0;bottom:0;height:4px;background:var(--blue);width:0;transition:width .6s var(--ease);z-index:20}
+.counter{position:absolute;right:16px;bottom:12px;font:600 13px "JetBrains Mono",monospace;color:var(--muted);z-index:20}
+.controls{position:fixed;left:14px;bottom:14px;display:flex;gap:8px;z-index:30}
+.controls button{font:600 13px Inter,sans-serif;padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#1E293B;color:#E2E8F0;cursor:pointer}
+.controls button:hover{background:#334155}
+.notes{position:fixed;right:14px;bottom:60px;width:360px;max-height:40vh;overflow:auto;background:rgba(15,23,42,.94);color:#E2E8F0;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.55;display:none;z-index:31}
+.notes.show{display:block}
+.notes b{display:block;font:700 12px "JetBrains Mono",monospace;color:#93C5FD;margin-bottom:6px;letter-spacing:.06em}
+.hint{position:fixed;right:14px;top:12px;font:500 12px "JetBrains Mono",monospace;color:#94A3B8;z-index:30}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="bg"></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+  <!-- 1 · Title -->
+  <section class="slide" data-notes="Good afternoon, judges. We are CivicSnap AI. Our idea is simple: every citizen's phone can become a verified city sensor. A citizen takes a photo of a hazard, the app checks it, and the report reaches the right office in seconds. In the next few minutes I'll show the problem, how it works, and the features on our website. Then we switch to the live demo.">
+    <svg class="vis" viewBox="0 0 1280 720" style="position:absolute;left:0;top:0;width:1280px;height:720px;opacity:.45;pointer-events:none">
+      <circle cx="560" cy="240" r="170" fill="none" stroke="#BFDBFE" stroke-width="2" stroke-dasharray="4 10"/>
+      <g class="orbit" style="transform-origin:560px 240px"><circle cx="730" cy="240" r="8" fill="#10B981"/></g>
+    </svg>
+    <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-right:200px">
+      <svg class="logo rise" viewBox="0 0 150 150" style="--d:0">
+        <path d="M75 14c-27 0-46 20-46 46 0 32 46 76 46 76s46-44 46-76c0-26-19-46-46-46z" fill="#1A73E8"/>
+        <circle cx="75" cy="60" r="24" fill="#fff"/><circle cx="75" cy="60" r="14" fill="#DBEAFE" stroke="#1A73E8" stroke-width="4"/>
+        <path d="M75 42l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F59E0B"/>
+      </svg>
+      <div class="kicker rise" style="--d:120">Grand Finale Pitch</div>
+      <h1 class="rise" style="--d:200;font-size:70px">CivicSnap AI</h1>
+      <p class="rise" style="--d:320;font-size:20px;margin-top:12px">Turn a citizen's photo into verified city action in seconds</p>
+      <div class="rise" style="--d:480;margin-top:36px"><span class="pill">Gemini 2.5 Flash Vision</span><span class="pill">PRISM-M Priority Score</span><span class="pill">Duplicate Detection</span><span class="pill">BBMP &amp; MCC Dispatch</span></div>
+    </div>
+    <svg class="vis" viewBox="0 0 200 360" style="position:absolute;left:1050px;top:90px;width:170px;height:306px;pointer-events:none">
+      <rect width="200" height="360" rx="28" fill="#0F172A"/><rect x="10" y="14" width="180" height="332" rx="20" fill="#F8FAFC"/>
+      <text x="24" y="42" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0F172A">CivicSnap AI</text>
+      <rect x="22" y="60" width="156" height="110" rx="12" fill="#DBEAFE"/>
+      <ellipse cx="100" cy="128" rx="34" ry="10" fill="#334155"/><ellipse cx="100" cy="128" rx="24" ry="6" fill="#0F172A"/>
+      <text x="100" y="104" text-anchor="middle" font-size="18" fill="#F59E0B" class="beacon">⚠</text>
+      <rect class="beam" x="22" y="60" width="156" height="3" fill="#1A73E8" opacity=".8"/>
+      <rect x="22" y="182" width="156" height="22" rx="11" fill="#FEF3C7"/><text x="100" y="197" text-anchor="middle" font-size="10" font-weight="600" fill="#92400E">Open manhole found</text>
+      <text x="22" y="226" font-family="JetBrains Mono" font-size="9" fill="#475569">PRIORITY SCORE</text>
+      <rect x="22" y="234" width="156" height="8" rx="4" fill="#E2E8F0"/><rect class="grow" x="22" y="234" width="156" height="8" rx="4" fill="#10B981" style="--d:600ms"/>
+      <rect x="22" y="256" width="70" height="22" rx="11" fill="#FFE4E6"/><text x="57" y="271" text-anchor="middle" font-size="9" font-family="JetBrains Mono" font-weight="700" fill="#BE123C">24h deadline</text>
+      <rect x="100" y="256" width="78" height="22" rx="11" fill="#E0E7FF"/><text x="139" y="271" text-anchor="middle" font-size="9" font-family="JetBrains Mono" font-weight="700" fill="#4338CA">TK-001</text>
+      <rect x="22" y="292" width="156" height="30" rx="15" fill="#1A73E8"/><text x="100" y="311" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Send Report</text>
+    </svg>
+    <svg class="vis" viewBox="0 0 1280 80" style="position:absolute;left:0;bottom:0;width:1280px;height:80px;pointer-events:none">
+      <rect x="0" y="56" width="1280" height="24" fill="#E2E8F0"/>
+      <g><animateTransform attributeName="transform" type="translate" values="-40 0;1320 0" dur="16s" repeatCount="indefinite"/><g transform="translate(0,56)"><g class="bob"><circle cy="-40" r="8" fill="#F2C49B"/><rect x="-8" y="-31" width="16" height="23" rx="7" fill="#1A73E8"/><line x1="-4" y1="-8" x2="-6" y2="0" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><line x1="4" y1="-8" x2="6" y2="0" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/></g></g></g>
+    </svg>
+  </section>
+
+  <!-- 2 · Problem: full-slide story in four moments -->
+  <section class="slide" data-notes="Let's tell one story in four moments. Morning: imagine all ten of us driving to work on MG Road or Gokulam. We hit a flooded pothole and an open manhole. Reporting: imagine trying to report it. The form is long, and it is not clear whether BBMP, MCC, or PWD should act, so many people give up. Afternoon: forty people report the same hazard, and the office gets forty copies with no simple way to rank them. The risk: one of those hazards is next to a school. Without a clear ranking, nobody knows which one comes first, until someone gets hurt.">
+    <div class="kicker rise" style="--d:0">The problem · A story in four moments</div>
+    <h2 class="rise" style="--d:80">One hazard, a confusing process, and a real risk</h2>
+    <div class="story">
+      <div class="glass panel rise" style="--d:150">
+        <svg viewBox="0 0 560 160" class="scn">
+          <rect width="560" height="160" rx="12" fill="#DBEAFE"/>
+          <circle cx="500" cy="34" r="18" fill="#FDE68A"/>
+          <rect x="0" y="110" width="560" height="50" fill="#CBD5E1"/>
+          <line x1="0" y1="136" x2="560" y2="136" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>
+          <text x="18" y="28" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#1E3A8A">7:45 AM</text>
+          <ellipse cx="170" cy="128" rx="30" ry="7" fill="#0F172A"/>
+          <ellipse cx="400" cy="128" rx="26" ry="6" fill="#334155"/>
+          <text x="400" y="100" text-anchor="middle" font-size="22" fill="#F59E0B" class="beacon">⚠</text>
+          <g><animateTransform attributeName="transform" type="translate" values="-140 0;600 0" dur="9s" repeatCount="indefinite"/>
+            <rect x="0" y="82" width="110" height="34" rx="12" fill="#1A73E8"/><rect x="22" y="66" width="56" height="20" rx="6" fill="#93C5FD"/>
+            <circle cx="24" cy="118" r="9" fill="#0F172A"/><circle cx="86" cy="118" r="9" fill="#0F172A"/>
+          </g>
+        </svg>
+        <h4>Morning · Imagine the commute</h4>
+        <p>Imagine all ten of us driving to work on MG Road or Gokulam. We hit a flooded pothole and an open manhole.</p>
+      </div>
+      <div class="glass panel rise" style="--d:230">
+        <svg viewBox="0 0 560 160" class="scn">
+          <rect width="560" height="160" rx="12" fill="#EDE9FE"/>
+          <g class="bob"><rect x="30" y="34" width="150" height="34" rx="10" fill="#fff" stroke="#CBD5E1"/><text x="105" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#4338CA">BBMP?</text></g>
+          <g class="bob" style="animation-delay:.2s"><rect x="30" y="76" width="150" height="34" rx="10" fill="#fff" stroke="#CBD5E1"/><text x="105" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#4338CA">MCC?</text></g>
+          <g class="bob" style="animation-delay:.4s"><rect x="30" y="118" width="150" height="34" rx="10" fill="#fff" stroke="#CBD5E1"/><text x="105" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#4338CA">PWD?</text></g>
+          <rect x="250" y="16" width="170" height="130" rx="20" fill="#0F172A"/>
+          <rect x="262" y="30" width="146" height="102" rx="10" fill="#fff"/>
+          <rect x="274" y="42" width="110" height="8" rx="4" fill="#CBD5E1"/><rect x="274" y="58" width="122" height="8" rx="4" fill="#CBD5E1"/><rect x="274" y="74" width="90" height="8" rx="4" fill="#CBD5E1"/>
+          <rect x="274" y="96" width="122" height="20" rx="8" fill="#E2E8F0"/><rect class="grow" x="274" y="96" width="50" height="20" rx="8" fill="#F43F5E" style="--d:400ms"/>
+          <text x="440" y="66" font-size="30" font-weight="800" fill="#F43F5E" class="float">?</text>
+          <text x="330" y="150" text-anchor="middle" font-family="Inter" font-size="13" font-weight="600" fill="#4338CA">Long form. No reply yet.</text>
+        </svg>
+        <h4>Reporting · A form and no clear office</h4>
+        <p>The form asks many questions, and it is not clear whether BBMP, MCC, or PWD should act. Many people give up.</p>
+      </div>
+      <div class="glass panel rise" style="--d:310">
+        <svg viewBox="0 0 560 160" class="scn">
+          <rect width="560" height="160" rx="12" fill="#FEF3C7"/>
+          <rect x="360" y="60" width="180" height="90" rx="12" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+          <path d="M360 60 L450 110 L540 60" stroke="#CBD5E1" stroke-width="3" fill="none"/>
+          <text x="450" y="142" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#B45309">40 copies · no rank</text>
+          <g font-family="Inter" font-size="14" font-weight="700" fill="#B45309">
+            <circle cx="40" cy="40" r="9" fill="#F59E0B"><animateMotion dur="3.2s" repeatCount="indefinite" path="M0 0 L300 80"/></circle>
+            <circle cx="40" cy="60" r="9" fill="#F59E0B"><animateMotion dur="3.2s" begin="0.3s" repeatCount="indefinite" path="M0 0 L300 80"/></circle>
+            <circle cx="40" cy="80" r="9" fill="#F59E0B"><animateMotion dur="3.2s" begin="0.6s" repeatCount="indefinite" path="M0 0 L300 80"/></circle>
+            <circle cx="40" cy="100" r="9" fill="#F59E0B"><animateMotion dur="3.2s" begin="0.9s" repeatCount="indefinite" path="M0 0 L300 80"/></circle>
+            <circle cx="40" cy="120" r="9" fill="#F59E0B"><animateMotion dur="3.2s" begin="1.2s" repeatCount="indefinite" path="M0 0 L300 80"/></circle>
+            <circle cx="40" cy="50" r="9" fill="#F59E0B"><animateMotion dur="3.2s" begin="1.5s" repeatCount="indefinite" path="M0 0 L300 80"/></circle>
+          </g>
+          <text x="40" y="150" font-family="Inter" font-size="13" font-weight="600" fill="#92400E">Forty people, one hazard</text>
+        </svg>
+        <h4>Afternoon · The office gets forty copies</h4>
+        <p>Forty people report the same hazard. The office has forty tickets and no simple way to rank them.</p>
+      </div>
+      <div class="glass panel rise" style="--d:390">
+        <svg viewBox="0 0 560 160" class="scn">
+          <rect width="560" height="160" rx="12" fill="#FFE4E6"/>
+          <rect x="60" y="62" width="150" height="70" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+          <path d="M50 62 L135 24 L220 62 Z" fill="#FB7185"/>
+          <rect x="112" y="98" width="46" height="34" rx="4" fill="#94A3B8"/>
+          <rect x="80" y="78" width="20" height="20" fill="#DBEAFE"/><rect x="170" y="78" width="20" height="20" fill="#DBEAFE"/>
+          <text x="135" y="54" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#9F1239">SCHOOL</text>
+          <rect x="300" y="128" width="130" height="10" rx="2" fill="#334155"/>
+          <rect class="growy" x="300" y="102" width="130" height="26" fill="#60A5FA" opacity=".6" style="--d:200ms"/>
+          <text x="365" y="96" text-anchor="middle" font-size="22" fill="#F59E0B" class="beacon">⚠</text>
+          <g transform="translate(470,128)"><g class="bob"><circle cy="-40" r="8" fill="#F2C49B"/><rect x="-8" y="-31" width="16" height="23" rx="7" fill="#10B981"/><line x1="-4" y1="-8" x2="-6" y2="0" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><line x1="4" y1="-8" x2="6" y2="0" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/></g></g>
+          <text x="280" y="148" text-anchor="middle" font-family="Inter" font-size="13" font-weight="600" fill="#9F1239">Blocked drain near a school</text>
+        </svg>
+        <h4>The risk · Next to a school</h4>
+        <p>One of these hazards sits next to a school. Without a clear ranking, nobody knows which one comes first, until someone gets hurt.</p>
+      </div>
+    </div>
+    <style>
+      .story{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:520px;margin-top:4px}
+      .panel{display:flex;flex-direction:column;padding:12px 14px}
+      .panel .scn{width:100%;height:auto;flex:0 0 auto;max-height:200px}
+      .panel h4{margin-top:10px;font-size:17px}
+      .panel p{font-size:15px}
+    </style>
+  </section>
+
+  <!-- 3 · Competitors (no CivicSnap column) -->
+  <section class="slide" data-notes="We looked at four platforms. Each one helps in its own way, but each was built for a narrower job. BBMP Sahaaya is the city portal for complaints. Swachhata focuses on cleanliness. Namma Bengaluru and Janaagraha focus on community engagement. FixMyStreet is a map-pin tool. Each has a clear purpose, and the gaps shown are the problems our website is built to address.">
+    <div class="kicker rise" style="--d:0">Landscape</div>
+    <h2 class="rise" style="--d:80">How existing platforms are built</h2>
+    <div class="glass rise" style="--d:180;padding:8px 12px">
+      <table>
+        <tr><th>Platform</th><th>What it is mainly for</th><th>What it is not designed for</th></tr>
+        <tr><td><b>BBMP Sahaaya 2.0</b><div class="sub">Bengaluru city portal</div></td><td>Citizen complaints for Bengaluru</td><td>Checking photos with AI, or merging duplicate tickets</td></tr>
+        <tr><td><b>Swachhata MoHUA</b><div class="sub">National cleanliness app</div></td><td>Garbage and sanitation issues</td><td>Sending many hazard types to the right department, or ranking them by risk</td></tr>
+        <tr><td><b>Namma Bengaluru / Janaagraha</b><div class="sub">Community platforms</div></td><td>Raising public awareness</td><td>Tracking deadlines, or proving a repair was completed</td></tr>
+        <tr><td><b>FixMyStreet (Global)</b><div class="sub">Map-pin reporting</div></td><td>Dropping a pin on a map</td><td>Recognising what is in a photo, or spotting duplicates</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 · Flow -->
+  <section class="slide" data-notes="This is the full path. A citizen signs in with a role, then takes a photo. The app checks the photo and the GPS location. Similar reports are merged, which earns karma points. The priority score sets the deadline. The report is saved, and one click opens a ready email to the office. The work is only closed when a crew uploads an after-repair photo that matches the first one.">
+    <div class="kicker rise" style="--d:0">How it works</div>
+    <h2 class="rise" style="--d:80">From a citizen's photo to a fixed road</h2>
+    <svg class="vis" viewBox="0 0 1136 36" style="height:32px;margin:-6px 0 12px">
+      <line x1="70" y1="18" x2="1066" y2="18" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+      <line class="trk" x1="70" y1="18" x2="1066" y2="18" stroke="#1A73E8" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="70" cy="18" r="5" fill="#F59E0B"><animateMotion dur="5s" repeatCount="indefinite" path="M0 0 H996"/></circle>
+    </svg>
+    <div class="grid flow8" style="grid-template-columns:repeat(4,1fr);gap:12px 16px">
+      <div class="glass node rise" style="--d:150"><div class="mono" style="font-size:12px;color:var(--blue)">01</div><h4>Sign in by role</h4><p class="sub">Citizen, field reviewer, or admin. Judges can use one-click sign-in.</p></div>
+      <div class="glass node rise" style="--d:220"><div class="mono" style="font-size:12px;color:var(--blue)">02</div><h4>Take the photo</h4><p class="sub">Add a photo and location. Write in Kannada, Hindi, or Tamil if you prefer.</p></div>
+      <div class="glass node rise" style="--d:290"><div class="mono" style="font-size:12px;color:var(--blue)">03</div><h4>AI checks it</h4><p class="sub">Gemini reads the photo. GPS is accurate to about 2.8 meters.</p></div>
+      <div class="glass node rise" style="--d:360"><div class="mono" style="font-size:12px;color:var(--blue)">04</div><h4>Find duplicates</h4><p class="sub">Similar reports within 40 meters are merged. The merger earns +1 karma.</p></div>
+      <div class="glass node rise" style="--d:430"><div class="mono" style="font-size:12px;color:var(--blue)">05</div><h4>Set the priority</h4><p class="sub">A 0–100 score based on safety risk and upvotes. Critical cases get 24 hours.</p></div>
+      <div class="glass node rise" style="--d:500"><div class="mono" style="font-size:12px;color:var(--blue)">06</div><h4>Save the record</h4><p class="sub">Every report and action is saved in a local database with an audit log.</p></div>
+      <div class="glass node rise" style="--d:570"><div class="mono" style="font-size:12px;color:var(--blue)">07</div><h4>Send with one click</h4><p class="sub">Gmail opens with the office address and the full complaint already written.</p></div>
+      <div class="glass node rise" style="--d:640"><div class="mono" style="font-size:12px;color:var(--blue)">08</div><h4>Verify the repair</h4><p class="sub">Crew uploads an after-repair photo. Before and after are compared side by side.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 · Core features part 1 -->
+  <section class="slide" data-notes="These are the core features implemented on our website, part one. First, sign-in uses three roles, and judges can sign in with one click. Second, the AI photo check reads each photo and records its location to about 2.8 meters. Third, the priority score runs from 0 to 100 and is capped at 100, so officers can see exactly why a report ranks where it does. Fourth, deadlines follow the score: 24 hours for critical cases and 72 hours for standard ones, shown on a live countdown. Fifth, a repair is only closed after a before-and-after photo.">
+    <div class="kicker rise" style="--d:0">Core features · Part 1 of 2</div>
+    <h2 class="rise" style="--d:80">Core features implemented on our website</h2>
+    <div class="grid feat">
+      <div class="glass card rise" style="--d:150">
+        <span class="badge" style="background:#DBEAFE;color:#1A73E8;align-self:flex-start">01 · SIGN IN</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <g class="role"><circle cx="50" cy="50" r="28" fill="#DBEAFE"/><text x="50" y="56" text-anchor="middle" font-size="22">👤</text><text x="50" y="98" text-anchor="middle" font-size="11" font-family="Inter" fill="#0F172A">Citizen</text></g>
+          <g class="role"><circle cx="150" cy="50" r="28" fill="#D1FAE5"/><text x="150" y="56" text-anchor="middle" font-size="22">🔍</text><text x="150" y="98" text-anchor="middle" font-size="11" font-family="Inter" fill="#0F172A">Reviewer</text></g>
+          <g class="role"><circle cx="250" cy="50" r="28" fill="#EDE9FE"/><text x="250" y="56" text-anchor="middle" font-size="22">🛡</text><text x="250" y="98" text-anchor="middle" font-size="11" font-family="Inter" fill="#0F172A">Admin</text></g>
+        </svg></div>
+        <h4>Three roles, one app</h4>
+        <p class="sub">Citizen, field reviewer, or admin. Each sees only what it needs.</p>
+      </div>
+      <div class="glass card rise" style="--d:210">
+        <span class="badge" style="background:#EDE9FE;color:#6366F1;align-self:flex-start">02 · PHOTO CHECK</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <rect x="20" y="10" width="260" height="90" rx="12" fill="#DBEAFE"/>
+          <ellipse cx="150" cy="70" rx="48" ry="14" fill="#334155"/><ellipse cx="150" cy="70" rx="34" ry="8" fill="#0F172A"/>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 60;0 0" dur="2.6s" repeatCount="indefinite"/><rect x="20" y="14" width="260" height="3" fill="#1A73E8"/></g>
+          <rect x="200" y="82" width="78" height="18" rx="9" fill="#10B981"/><text x="239" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="JetBrains Mono">✓ CHECKED</text>
+        </svg></div>
+        <h4>AI photo check</h4>
+        <p class="sub">Gemini reads each photo. Location is accurate to about 2.8 meters.</p>
+      </div>
+      <div class="glass card rise" style="--d:270">
+        <span class="badge" style="background:#FEF3C7;color:#B45309;align-self:flex-start">03 · PRIORITY</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <rect x="10" y="40" width="280" height="18" rx="9" fill="#E2E8F0"/>
+          <rect class="grow" x="10" y="40" width="210" height="18" rx="9" fill="#F59E0B" style="--d:300ms"/>
+          <text x="10" y="32" font-family="JetBrains Mono" font-size="11" fill="#475569">0</text>
+          <text x="290" y="32" text-anchor="end" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0F172A">100 max</text>
+          <text x="10" y="84" font-family="Plus Jakarta Sans" font-size="20" font-weight="800" fill="#B45309">Score 0–100</text>
+          <text x="10" y="104" font-family="Inter" font-size="11" fill="#475569">Risk words + base risk + upvotes</text>
+        </svg></div>
+        <h4>Clear priority score</h4>
+        <p class="sub">A fixed formula, capped at 100, so every score can be explained.</p>
+      </div>
+      <div class="glass card rise" style="--d:330">
+        <span class="badge" style="background:#D1FAE5;color:#047857;align-self:flex-start">04 · DEADLINES</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <circle cx="90" cy="55" r="38" fill="none" stroke="#E2E8F0" stroke-width="10"/>
+          <circle class="deplete" cx="90" cy="55" r="32" fill="none" stroke="#F43F5E" stroke-width="10" stroke-linecap="round" transform="rotate(-90 90 55)" style="stroke-dasharray:201"/>
+          <text x="90" y="61" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#0F172A">24h</text>
+          <rect x="165" y="30" width="120" height="26" rx="13" fill="#FFE4E6"/><text x="225" y="47" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="700" fill="#BE123C">Critical · 24h</text>
+          <rect x="165" y="66" width="120" height="26" rx="13" fill="#E0F2FE"/><text x="225" y="83" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="700" fill="#0369A1">Standard · 72h</text>
+        </svg></div>
+        <h4>Deadlines that count down</h4>
+        <p class="sub">Critical reports get 24 hours. Standard reports get 72 hours.</p>
+      </div>
+      <div class="glass card rise" style="--d:390">
+        <span class="badge" style="background:#E0F2FE;color:#0369A1;align-self:flex-start">05 · PROOF</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <rect x="10" y="12" width="135" height="86" rx="10" fill="#FEE2E2"/><text x="77" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C" font-family="JetBrains Mono">BEFORE</text>
+          <path d="M40 80 L70 60 L100 75 L125 55" stroke="#BE123C" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="155" y="12" width="135" height="86" rx="10" fill="#D1FAE5"/><text x="222" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" font-family="JetBrains Mono">AFTER</text>
+          <rect class="grow" x="155" y="40" width="135" height="58" rx="0" fill="#A7F3D0" style="--d:500ms;opacity:.8"/>
+          <text x="222" y="78" text-anchor="middle" font-size="22">✓</text>
+        </svg></div>
+        <h4>Before and after proof</h4>
+        <p class="sub">A repair closes only after the after-repair photo is uploaded.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Core features part 2 -->
+  <section class="slide" data-notes="These are the core features implemented on our website, part two. First, karma points, a printable audit PDF, and emergency alerts help the admin team track and communicate. Second, one click sends the report to Gmail with the office, location, score, deadline, and complaint already filled in. Third, the live map shows every active issue in Bengaluru and Mysuru, colored by urgency. Fourth, citizens can write in Kannada, Hindi, or Tamil, and Gemini turns it into a formal English brief. Fifth, the analytics charts show open issues by department and deadlines met, for the commissioner.">
+    <div class="kicker rise" style="--d:0">Core features · Part 2 of 2</div>
+    <h2 class="rise" style="--d:80">Core features implemented on our website</h2>
+    <div class="grid feat">
+      <div class="glass card rise" style="--d:150">
+        <span class="badge" style="background:#FFE4E6;color:#BE123C;align-self:flex-start">06 · ADMIN</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <rect x="10" y="60" width="26" height="40" rx="4" fill="#FCD34D"/><rect x="46" y="40" width="26" height="60" rx="4" fill="#6EE7B7"/><rect x="82" y="50" width="26" height="50" rx="4" fill="#A5B4FC"/>
+          <rect class="growy" x="10" y="60" width="26" height="40" rx="4" fill="#F59E0B" style="--d:200ms;opacity:.6"/>
+          <rect x="130" y="16" width="160" height="30" rx="8" fill="#FFE4E6"/><text x="210" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">📢 Emergency alert</text>
+          <rect x="130" y="60" width="160" height="40" rx="8" fill="#fff" stroke="#E2E8F0"/><text x="210" y="84" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#0F172A">Audit PDF · Karma board</text>
+        </svg></div>
+        <h4>Karma, audit PDF and alerts</h4>
+        <p class="sub">Top contributors are listed. Admins print an audit PDF and post alerts.</p>
+      </div>
+      <div class="glass card rise" style="--d:210">
+        <span class="badge" style="background:#FFE4E6;color:#BE123C;align-self:flex-start">07 · EMAIL</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <rect x="10" y="30" width="90" height="46" rx="10" fill="#1A73E8"/><text x="55" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Send Report</text>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;150 0;0 0" dur="3s" repeatCount="indefinite"/>
+            <rect x="130" y="34" width="110" height="38" rx="6" fill="#fff" stroke="#CBD5E1" stroke-width="2"/>
+            <path d="M130 34 L185 60 L240 34" stroke="#EA4335" stroke-width="3" fill="none"/>
+          </g>
+          <text x="150" y="98" text-anchor="middle" font-size="11" font-family="Inter" fill="#475569">Gmail opens, ready to send</text>
+        </svg></div>
+        <h4>Send to Gmail in one click</h4>
+        <p class="sub">Office, location, score, deadline and complaint are already filled in.</p>
+      </div>
+      <div class="glass card rise" style="--d:270">
+        <span class="badge" style="background:#FEF3C7;color:#B45309;align-self:flex-start">08 · LIVE MAP</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <rect width="300" height="110" rx="10" fill="#E0F2FE"/>
+          <path d="M10 90 Q100 50 160 75 T290 40" stroke="#BAE6FD" stroke-width="10" fill="none"/>
+          <circle cx="90" cy="50" r="8" fill="#F43F5E" class="beacon"/><circle cx="90" cy="50" r="6" fill="#F43F5E"><title>Critical</title></circle>
+          <circle cx="170" cy="35" r="6" fill="#F59E0B"><title>High</title></circle>
+          <circle cx="235" cy="70" r="6" fill="#10B981"><title>Resolved</title></circle>
+          <circle cx="130" cy="80" r="8" fill="#F43F5E" class="beacon"/><circle cx="130" cy="80" r="6" fill="#F43F5E"><title>Critical</title></circle>
+          <text x="10" y="104" font-family="JetBrains Mono" font-size="10" fill="#0369A1">Bengaluru · Mysuru</text>
+        </svg></div>
+        <h4>Live city hazard map</h4>
+        <p class="sub">Every active issue, colored: critical red, high amber, resolved green.</p>
+      </div>
+      <div class="glass card rise" style="--d:330">
+        <span class="badge" style="background:#EDE9FE;color:#6366F1;align-self:flex-start">09 · TRANSLATOR</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <rect x="10" y="20" width="130" height="70" rx="12" fill="#EDE9FE"/>
+          <text x="75" y="52" text-anchor="middle" font-size="12" fill="#4338CA">ನಮ್ಮ ರಸ್ತೆಯಲ್ಲಿ ಗುಂಡಿ ಇದೆ</text>
+          <text x="75" y="76" text-anchor="middle" font-size="10" fill="#6366F1" font-family="JetBrains Mono">Kannada</text>
+          <path d="M150 55 L170 55" stroke="#6366F1" stroke-width="3" class="flow"/>
+          <rect x="178" y="20" width="112" height="70" rx="12" fill="#fff" stroke="#E2E8F0"/>
+          <text x="234" y="52" text-anchor="middle" font-size="10" fill="#0F172A">There is a pothole</text>
+          <text x="234" y="68" text-anchor="middle" font-size="10" fill="#0F172A">on our road.</text>
+          <text x="234" y="82" text-anchor="middle" font-size="9" fill="#10B981" font-family="JetBrains Mono">English</text>
+        </svg></div>
+        <h4>Write in your language</h4>
+        <p class="sub">Kannada, Hindi or Tamil in. A formal English brief out.</p>
+      </div>
+      <div class="glass card rise" style="--d:390">
+        <span class="badge" style="background:#D1FAE5;color:#047857;align-self:flex-start">10 · ANALYTICS</span>
+        <div class="box"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet">
+          <rect x="10" y="14" width="150" height="14" rx="7" fill="#DBEAFE"/><rect class="grow" x="10" y="14" width="150" height="14" rx="7" fill="#1A73E8" style="--d:200ms"/>
+          <rect x="10" y="44" width="150" height="14" rx="7" fill="#DBEAFE"/><rect class="grow" x="10" y="44" width="110" height="14" rx="7" fill="#6366F1" style="--d:350ms"/>
+          <rect x="10" y="74" width="150" height="14" rx="7" fill="#DBEAFE"/><rect class="grow" x="10" y="74" width="90" height="14" rx="7" fill="#10B981" style="--d:500ms"/>
+          <circle cx="240" cy="55" r="32" fill="none" stroke="#E2E8F0" stroke-width="12"/>
+          <circle cx="240" cy="55" r="32" fill="none" stroke="#10B981" stroke-width="12" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 240 55)" style="animation:fillring 2s var(--ease) .5s forwards"/>
+          <text x="240" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A" font-family="JetBrains Mono">SLA</text>
+        </svg></div>
+        <h4>Charts for the commissioner</h4>
+        <p class="sub">Open issues by department, and how many deadlines were met.</p>
+      </div>
+    </div>
+    <style>@keyframes fillring{to{stroke-dashoffset:50}}</style>
+  </section>
+
+  <!-- 7 · Challenges -->
+  <section class="slide" data-notes="We faced three real problems. First, turning the priority rules into a score that officers can check, so we used a fixed formula with a cap of 100 and plain explanations. Second, parallel work gave us mismatched screens, so we made one design system. Third, time was short, so we added one-click demo sign-ins and automatic tests to keep the demo reliable.">
+    <div class="kicker rise" style="--d:0">Challenges solved</div>
+    <h2 class="rise" style="--d:80">Three problems, and how we solved them</h2>
+    <div class="grid split">
+      <div class="glass rise" style="--d:150"><div><div class="lab" style="color:#F43F5E">PROBLEM</div><h4>Making the score fair and clear</h4><p>Officers needed to see why a report ranked high or low.</p></div><div><div class="lab" style="color:#047857">FIX</div><h4>A fixed formula, capped at 100</h4><p>Each part of the score is shown in plain words. Deadlines follow from the score.</p></div></div>
+      <div class="glass rise" style="--d:240"><div><div class="lab" style="color:#F43F5E">PROBLEM</div><h4>Screens that did not match</h4><p>Parallel work caused different layouts and display glitches.</p></div><div><div class="lab" style="color:#047857">FIX</div><h4>One design system</h4><p>All screens now share the same colors, fonts, and spacing, in light and dark mode.</p></div></div>
+      <div class="glass rise" style="--d:330"><div><div class="lab" style="color:#F43F5E">PROBLEM</div><h4>Little time before the finale</h4><p>Many features had to work reliably on demo day.</p></div><div><div class="lab" style="color:#047857">FIX</div><h4>Demo sign-ins and automatic tests</h4><p>One-click sign-ins and sample reports keep the demo smooth. Automatic tests catch problems early.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 8 · Roadmap -->
+  <section class="slide" data-notes="Next, we move from prototype to city use in three steps. Step one connects directly to city office systems, so updates arrive automatically. Step two adds a mobile app that works with weak signal and accepts voice reports. Step three uses past hotspot and rainfall data to flag likely failures before they become emergencies.">
+    <div class="kicker rise" style="--d:0">Next steps</div>
+    <h2 class="rise" style="--d:80">Three steps to city-wide use</h2>
+    <svg class="vis" viewBox="0 0 1152 50" style="height:46px;margin:-6px 0 14px">
+      <line x1="120" y1="25" x2="1032" y2="25" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+      <line class="trk" x1="120" y1="25" x2="1032" y2="25" stroke="#6366F1" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="120" cy="25" r="9" fill="#1A73E8"/><circle cx="576" cy="25" r="9" fill="#10B981"/><circle cx="1032" cy="25" r="9" fill="#6366F1"/>
+      <circle cx="120" cy="25" r="5" fill="#F59E0B"><animateMotion dur="6s" repeatCount="indefinite" path="M0 0 H912"/></circle>
+    </svg>
+    <div class="grid road">
+      <div class="glass rise" style="--d:150"><span class="badge" style="background:#DBEAFE;color:#1A73E8">STEP 1</span><h4>Connect to city systems</h4><p>Replace the email step with a live link to BBMP, MCC, and the city control room, so updates arrive automatically.</p></div>
+      <div class="glass rise" style="--d:260"><span class="badge" style="background:#D1FAE5;color:#047857">STEP 2</span><h4>A mobile app for everyone</h4><p>A native app that works with weak signal, checks that photos are real, and takes voice reports in Kannada, Hindi, and Tamil.</p></div>
+      <div class="glass rise" style="--d:370"><span class="badge" style="background:#EDE9FE;color:#6366F1">STEP 3</span><h4>Predict problems early</h4><p>Use past hotspot and monsoon rainfall data to flag drains and roads likely to fail before they cause harm.</p></div>
+    </div>
+  </section>
+
+  <!-- 9 · Close -->
+  <section class="slide" data-notes="Smart cities do not need billion-dollar sensors. They need every citizen's phone to become a verified city sensor. Our proof points: AI confidence of 97.8 to 99.1 percent, a 0.75 duplicate threshold, 13 of 13 tests passing, and an end-to-end check that runs in under 60 seconds. Now let's switch to the live demo.">
+    <svg class="vis" viewBox="0 0 1280 720" style="position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none">
+      <circle class="ringp" cx="1180" cy="120" r="40" fill="none" stroke="#1A73E8" stroke-width="2"/>
+      <circle class="ringp" cx="1180" cy="120" r="40" fill="none" stroke="#10B981" stroke-width="2" style="animation-delay:1s"/>
+    </svg>
+    <div style="height:100%;display:flex;flex-direction:column;justify-content:center">
+      <div class="kicker rise" style="--d:0">Conclusion</div>
+      <p class="close rise" style="--d:100">“Smart cities don't need billion-dollar sensors. They need every citizen's phone to become a verified city sensor.”</p>
+      <div class="grid metrics">
+        <div class="glass metric rise" style="--d:260"><div class="v">97.8–99.1%</div><div class="l">AI confidence on photo checks</div></div>
+        <div class="glass metric rise" style="--d:320"><div class="v">≥ 0.75</div><div class="l">Duplicate match threshold</div></div>
+        <div class="glass metric rise" style="--d:380"><div class="v">13/13</div><div class="l">Automated tests passing, in 5.2s</div></div>
+        <div class="glass metric rise" style="--d:440"><div class="v">&lt; 60s</div><div class="l">End-to-end check, 7 criteria</div></div>
+      </div>
+      <div class="rise" style="--d:560"><span class="cta">Now: the live CivicSnap AI demo →</span></div>
+    </div>
+    <svg class="vis" viewBox="0 0 1280 90" style="position:absolute;left:0;bottom:0;width:1280px;height:90px;pointer-events:none">
+      <rect x="0" y="62" width="1280" height="28" fill="#E2E8F0"/>
+      <g transform="translate(160,62)"><g class="bob"><circle cy="-40" r="8" fill="#F2C49B"/><rect x="-8" y="-31" width="16" height="23" rx="7" fill="#1A73E8"/><line x1="-4" y1="-8" x2="-6" y2="0" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><line x1="4" y1="-8" x2="6" y2="0" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><line x1="8" y1="-26" x2="15" y2="-40" stroke="#1A73E8" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 8 -26;-30 8 -26;0 8 -26" dur="1.4s" repeatCount="indefinite"/></line></g></g>
+      <g transform="translate(1080,62)"><g class="bob"><circle cy="-40" r="8" fill="#F2C49B"/><rect x="-8" y="-31" width="16" height="23" rx="7" fill="#F59E0B"/><line x1="-4" y1="-8" x2="-6" y2="0" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><line x1="4" y1="-8" x2="6" y2="0" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/></g></g>
+    </svg>
+  </section>
+
+  <div class="progress" id="progress"></div>
+  <div class="counter" id="counter"></div>
+</div>
+
+<div class="hint">← → navigate · N notes · F fullscreen</div>
+<div class="controls">
+  <button id="prev">←</button><button id="next">→</button>
+  <button id="notesBtn">Notes (N)</button><button id="fsBtn">Fullscreen (F)</button>
+</div>
+<div class="notes" id="notesPanel"><b>SPEAKER NOTES</b><span id="notesText"></span></div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=Array.from(document.querySelectorAll('.slide'));
+  const total=slides.length;
+  const progress=document.getElementById('progress');
+  const counter=document.getElementById('counter');
+  const notesPanel=document.getElementById('notesPanel');
+  const notesText=document.getElementById('notesText');
+  let idx=0;
+  function fit(){const s=Math.min(window.innerWidth/1280,window.innerHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  function show(i){
+    idx=Math.max(0,Math.min(total-1,i));
+    slides.forEach((el,n)=>el.classList.toggle('active',n===idx));
+    progress.style.width=((idx+1)/total*100)+'%';
+    counter.textContent=(idx+1)+' / '+total;
+    notesText.textContent=slides[idx].dataset.notes||'';
+  }
+  document.getElementById('prev').onclick=()=>show(idx-1);
+  document.getElementById('next').onclick=()=>show(idx+1);
+  document.getElementById('notesBtn').onclick=()=>notesPanel.classList.toggle('show');
+  document.getElementById('fsBtn').onclick=toggleFs;
+  stage.addEventListener('click',e=>{const r=stage.getBoundingClientRect();if(e.clientX-r.left>r.width/2)show(idx+1);else show(idx-1);});
+  function toggleFs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(idx+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(idx-1);}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(total-1);
+    else if(e.key==='n'||e.key==='N')notesPanel.classList.toggle('show');
+    else if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  document.querySelectorAll('.flow8 .node').forEach((n,k)=>n.style.setProperty('--i',k<4?k:11-k));
+  window.addEventListener('resize',fit);
+  fit();show(0);
+})();
+</script>
+</body>
+</html>
